@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "stage": "warmup",
+  "version": "v0.9.2+cu118",
+  "torch": "2.7.0+cu118",
+  "triton": "3.3.0",
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "dtype": "half",
+  "engine": "V0",
+  "attention_backend": "XFORMERS",
+  "chunked_prefill": true,
+  "prefix_caching": false,
+  "summary": {
+    "objectives": {
+      "ttft_ms": 1000.0,
+      "max_itl_ms": 100.0
+    },
+    "manifest_sha256": "e153aeee10c5555a621d102b88cd1a231067ede70fd7953ee52612c8a4ea2117",
+    "overall": {
+      "requests": 8,
+      "succeeded": 0,
+      "failures": 8,
+      "fulfilled": 0,
+      "fulfilled_fraction": 0.0,
+      "p95_ttft_ms": null,
+      "p95_itl_ms": null,
+      "p95_request_max_itl_ms": null,
+      "p95_dispatch_lag_ms": 1.4389276988367543,
+      "output_tokens": 0,
+      "elapsed_s": 1.471272668997699,
+      "requests_per_s": 0.0,
+      "output_tokens_per_s": 0.0,
+      "fulfilled_requests_per_s": 0.0
+    },
+    "cohorts": {
+      "short": {
+        "requests": 5,
+        "succeeded": 0,
+        "failures": 5,
+        "fulfilled": 0,
+        "fulfilled_fraction": 0.0,
+        "p95_ttft_ms": null,
+        "p95_itl_ms": null,
+        "p95_request_max_itl_ms": null,
+        "p95_dispatch_lag_ms": 0.9803739993367255,
+        "output_tokens": 0
+      },
+      "long": {
+        "requests": 3,
+        "succeeded": 0,
+        "failures": 3,
+        "fulfilled": 0,
+        "fulfilled_fraction": 0.0,
+        "p95_ttft_ms": null,
+        "p95_itl_ms": null,
+        "p95_request_max_itl_ms": null,
+        "p95_dispatch_lag_ms": 1.56792949870575,
+        "output_tokens": 0
+      }
+    },
+    "metric_notes": "TTFT includes dispatch lateness against intended arrival. ITL is upstream SSE-event timing; coalesced events can differ from token timing. Fulfillment requires exact output budget and every observed ITL within target."
+  },
+  "manifest_sha256": "e153aeee10c5555a621d102b88cd1a231067ede70fd7953ee52612c8a4ea2117",
+  "upstream_backend_sha256": "f9fdd473b786680849f451dbbd447bce0a39ca7f1a96e5301b728fee76ccaf5b",
+  "failure_category": "Triton prefix-prefill LLVM compilation",
+  "diagnostics": [
+    "Unsupported conversion from f16 to f16",
+    "LLVM ERROR: Unsupported rounding mode for conversion.",
+    "ConvertTritonGPUToLLVM; PassManager::run failed"
+  ],
+  "relative_source": "vllm/attention/ops/prefix_prefill.py",
+  "private_log_sha256": "400bcdc66a78ffc4b4ac1e677435f42023b9c8deeab1a5c3b3c2984de67468b4",
+  "compatible": false,
+  "scope": "Observed only in this exact stack and chunked-prefill mode; not a blanket newer-vLLM or Turing exclusion"
+}

@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "protocol_name": "tuned-stock-load-sweep-v1",
+  "upstream_tag": "v0.8.5.post1",
+  "upstream_commit": "3015d5634e74d59704e2b39bab0dbe2e6f86a38a",
+  "upstream_pristine_scheduler_sha256": "ad1d442f23103658dfcf0666b6e34ec0f9972185be8012d2f9ac4b73347f5a1c",
+  "model": "Qwen/Qwen3-0.6B",
+  "model_revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "served_model_name": "load-sweep-qwen3",
+  "dtype": "half",
+  "max_model_len": 2048,
+  "gpu_memory_utilization": 0.65,
+  "port": 18093,
+  "seed": 0,
+  "execution": {
+    "eager": true,
+    "engine": "V0",
+    "attention_backend": "XFORMERS",
+    "prefix_caching": false
+  },
+  "static_tokens": 512,
+  "patched_family": "fixed cap512 inherited from prior training selection; no retuning cap on new heldout data",
+  "candidate_grid": {
+    "max_num_batched_tokens": [
+      256,
+      512,
+      2048
+    ],
+    "max_num_seqs": [
+      16,
+      64
+    ]
+  },
+  "phases": {
+    "calibration": {
+      "seed": 1701,
+      "count": 32,
+      "rps": [
+        4,
+        16,
+        64
+      ]
+    },
+    "heldout": {
+      "seed": 2903,
+      "count": 64,
+      "rps": [
+        4,
+        8,
+        16,
+        32,
+        64,
+        128
+      ]
+    }
+  },
+  "mixes": {
+    "decode-heavy": {
+      "cohorts": {
+        "short": {
+          "fraction": 0.75,
+          "input_tokens": 64,
+          "output_tokens": 128
+        },
+        "long": {
+          "fraction": 0.25,
+          "input_tokens": 512,
+          "output_tokens": 128
+        }
+      }
+    },
+    "prefill-heavy": {
+      "cohorts": {
+        "short": {
+          "fraction": 0.5,
+          "input_tokens": 64,
+          "output_tokens": 32
+        },
+        "long": {
+          "fraction": 0.5,
+          "input_tokens": 1536,
+          "output_tokens": 32
+        }
+      }
+    }
+  },
+  "objectives": {
+    "ttft_ms": 1000,
+    "max_itl_ms": 100
+  },
+  "selection": "maximum sum fulfilled / sum elapsed over both mixes and all calibration rates; then lower mean per-run p95 TTFT, smaller batch budget, smaller sequence cap",
+  "search_budget": "6 candidates x 2 mixes x 3 rates for each of pristine stock and patched cap512; one calibration measurement per cell",
+  "heldout_repeats": 3,
+  "default_reference": {
+    "candidate_id": "native-default-reference",
+    "max_num_batched_tokens": 2048,
+    "max_num_seqs": 256,
+    "chunked_prefill": false
+  },
+  "heldout_control": "always include pristine stock winner and patch at identical winner knobs; add independently selected patch winner if different; native stock configured defaults reference",
+  "newer_reference": {
+    "tag": "v0.9.2",
+    "commit": "a5dd03c1ebc5e4f56f3c9d3dc0436e9c582c978f",
+    "condition": "only if isolated CUDA11.8 compatibility smoke succeeds",
+    "candidate": "same configured knobs as selected v0.8.5 stock winner; not independently tuned, not causal version comparison"
+  },
+  "warmup": "full phase request count at highest phase RPS for both mixes before each server block; require exact budget success, warmup excluded",
+  "metrics_sampler_interval_s": 0.1,
+  "request_timeout_s": 60,
+  "between_plays_s": 0.5,
+  "finite_window_boundary": "uniform open-loop arrivals i/rps; throughput/goodput denominator includes draining all responses; repeated identical windows are repeated measurements, not independent workloads",
+  "metric_rules": {
+    "fulfillment": "exact output budget success plus TTFT including dispatch lag <=1000ms and every observed SSE interval <=100ms",
+    "errors": "retain errors, timeouts, drops and budget failures in denominators",
+    "itl": "SSE-event spacing, not GPU kernel/token latency",
+    "percentiles": "linear interpolation over successful request/event observations; publish failure counts and cohort denominators",
+    "mechanism": "whitelisted Prometheus before/after deltas and100ms queue samples; all-prefill/iteration metrics cannot isolate new-prefill activation"
+  },
+  "run_order": "calibration candidate permutation fixed by1701, alternate stock/patch first by candidate; heldout arm permutation by2903, reverse repeat1, rotate repeat2; load order ascending/reversed/fixed seeded shuffle by repeat shared across arms"
+}

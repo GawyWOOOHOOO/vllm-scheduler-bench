@@ -1,0 +1,9 @@
+# Separate compatibility reference only; not the causal v0.8.5 comparison.
+torch @ https://download.pytorch.org/whl/cu118/torch-2.7.0%2Bcu118-cp310-cp310-manylinux_2_28_x86_64.whl#sha256=8c25f2641ef57d55aeeb56f5d616186400119a400b0232281f963218ac1bc92b
+xformers @ https://download.pytorch.org/whl/cu118/xformers-0.0.30-cp310-cp310-manylinux_2_28_x86_64.whl#sha256=0a91077d32c616abf9478aa20f155fbd52510e64d756e03b03a0896cb5be26f5
+torchvision @ https://download.pytorch.org/whl/cu118/torchvision-0.22.0%2Bcu118-cp310-cp310-manylinux_2_28_x86_64.whl#sha256=74de57dcaaa4216f3e0cf0fcc6dca81702716400020626590e2c7929c7926cd3
+torchaudio @ https://download.pytorch.org/whl/cu118/torchaudio-2.7.0%2Bcu118-cp310-cp310-manylinux_2_28_x86_64.whl#sha256=d35be8a9c6669a03670ff249b0b501174cc935a7480412bb862cae186e8e3b1c
+vllm @ https://github.com/vllm-project/vllm/releases/download/v0.9.2/vllm-0.9.2%2Bcu118-cp38-abi3-manylinux1_x86_64.whl#sha256=87e769d9e584c268dccfd2a04e65611655d3675b1c6ce1dbacb7ab1f293379f4
+transformers==4.51.3
+numpy==1.26.4
+setuptools<81

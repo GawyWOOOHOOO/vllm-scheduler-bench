@@ -1,0 +1,272 @@
+{
+  "captured_utc": "2026-12-05T11:22:37.209170+00:00",
+  "server_blocks": 25,
+  "resolved_flag_audit": [
+    {
+      "block": "calibration-patch-batch-1024-seqs-16",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "4a5fe201a8b994024aa147ec9f110eac3c16badd55fc4069f45badd7efa17c58",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "calibration-patch-batch-1024-seqs-64",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "9c92ada706770c865728ee465cabfc338ce552bf5bb4a8ab2f1707e052102340",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "calibration-patch-batch-2048-seqs-16",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "a11ac01a96e824174aa33c06e54f231c977d788690fdf2f2998f93872de84e21",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "calibration-patch-batch-2048-seqs-64",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "1ffb83b4a6f78869c7883a819e620cfa71c27f507808865051b2b3e1b69efdb6",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "calibration-patch-batch-256-seqs-16",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "e5e031e2d55f167b023f9df3193727ac1ca38a20e458fe66194f2f98a86e8315",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "calibration-patch-batch-256-seqs-64",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "31ff8b9ac1cc8c0a2769e893a608c18cbb1410af4556d1451a6741a33abee5e5",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "calibration-patch-batch-512-seqs-16",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "27414fb1d605c6c70e8a05107f1b7107af7e0cbd24b768ad2cff7ed860b64018",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "calibration-patch-batch-512-seqs-64",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "c1b5c64bdaa6c06fe343fe476178402ae21b9d99b630f351af16bc94d621a25d",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "calibration-stock-batch-1024-seqs-16",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "fb1cc549f0fb05318a2361e9dedd55a17eda740a6a75ea8df0cf47c1546cdfd4",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "calibration-stock-batch-1024-seqs-64",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "1f5f8e443ea95882cb62e6614c15ba8a196659cf297f345733b2cfd7dcae4b6a",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "calibration-stock-batch-2048-seqs-16",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "6c3d576f603a4a78c704980451d88c3c8b5aee062f301889b1c94bbcfe4c6096",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "calibration-stock-batch-2048-seqs-64",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "64457cbf30382f8f108ea9d4438a18ff8d925784c5b9e2eb334ee986d61227ff",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "calibration-stock-batch-256-seqs-16",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "6f6e0001a2f5af6d84bd55895ea8a6addc534b3cc07c0e9eda38bb8823645912",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "calibration-stock-batch-256-seqs-64",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "6a07e7525c60d895f4e40d1eeb55fe6b67d119026e1c737a95dbbc1dff164435",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "calibration-stock-batch-512-seqs-16",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "4daafc390cdfeef99702a0a20799c7f13a8577890eb352b060966ea4adc4cdd4",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "calibration-stock-batch-512-seqs-64",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "0e21744de9e7715b26316aa00bc598aeea60cae676b01032ede5b25c3cab5def",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "heldout-r0-patch-tuned",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "cbe3f5b76fd1924e4e24c4a1eb1b9ad4dcca6969f8e246347c6c38e2cc800fea",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "heldout-r0-stock-default",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "8c882aee6ce503af25856413f1e08970e1c0e2e8c5388f22fb67c7da5fdf9830",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "heldout-r0-stock-tuned",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "33a2274ff75735d1e423b475e95179c410e4a7ea4c885d5031bd469eda3fcbab",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "heldout-r1-patch-tuned",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "faf7ad61dd4a74ddfe75ceb3523afeb27dfc2c62bf7086e59e5da60234707907",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "heldout-r1-stock-default",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "8419b68710ecb7b689c99e6c141e4e92d549f6695bfcb6dfffa93d1a59433429",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "heldout-r1-stock-tuned",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "98baacafc6e788b5e304843f659c83e0b075a5c4b0705795393be1cb51634897",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "heldout-r2-patch-tuned",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "012b28343eb83999492bd517907257daa4aeee632136441e2ef058db8594a85f",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "heldout-r2-stock-default",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "035733cb22bf8030e0137875096c058e4633bdfd7ca56dd0d7ba0c23d57e2b58",
+      "prefix_caching_semantically_disabled": true
+    },
+    {
+      "block": "heldout-r2-stock-tuned",
+      "prefix_caching_values_observed": [
+        "None"
+      ],
+      "fp16_observed": true,
+      "eager_observed": true,
+      "private_log_sha256": "1c016224771786b9af9ea062c66f8221be7cda62dd427f65f7ee51810d2c3b50",
+      "prefix_caching_semantically_disabled": true
+    }
+  ],
+  "cleanup": {
+    "selected_devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "memory_mib": 2,
+        "utilization_pct": 0,
+        "compute_processes": 0
+      }
+    ],
+    "loopback_port_18093_free": true
+  },
+  "phase_wall_s_from_file_times": 2791.932055234909,
+  "phase_wall_scope": "protocol creation through final case write, including model loads/warmups/selection gaps; not pure GPU-active time",
+  "prefix_cache_semantics": "Pinned V0 passes None through as falsy: core/scheduler.py:464 to core/block_manager.py:95 selects the naive allocator. None or False disables prefix caching; True was absent in all25 logs.",
+  "source_commit": "3015d5634e74d59704e2b39bab0dbe2e6f86a38a"
+}

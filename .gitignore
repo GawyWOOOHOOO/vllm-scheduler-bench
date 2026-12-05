@@ -22,3 +22,7 @@ cache/
 runtime-headers/
 venv-partial*/
 *.deb
+stock-env/
+patch-env/
+newer-env/
+upstream-load-sweep/

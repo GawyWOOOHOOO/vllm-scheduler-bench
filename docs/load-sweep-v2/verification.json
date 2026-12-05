@@ -1,0 +1,34 @@
+{
+  "cpu_tests": {
+    "passed": 77,
+    "failed": 0,
+    "command": "python3 -m unittest discover -s tests -v"
+  },
+  "matrix": {
+    "calibration_cases": 96,
+    "calibration_requests": 3072,
+    "heldout_cases": 108,
+    "heldout_requests": 6912,
+    "request_failures": 0,
+    "successful_output_tokens": 798720,
+    "strict_export_recomputed_cases": 204,
+    "independent_summary_audit_cases": 204
+  },
+  "benchmark_source_commit": "7695942",
+  "selection_committed_before_heldout": "bf151ce",
+  "cleanup": {
+    "selected_devices": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 2080 Ti",
+        "memory_mib": 2,
+        "utilization_pct": 0,
+        "compute_processes": 0
+      }
+    ],
+    "loopback_port_18093_free": true
+  },
+  "measured_replay_seconds": 1336.5242655,
+  "requested_gpu_memory_fraction": 0.65,
+  "largest_boundary_memory_mib": 7971
+}

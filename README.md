@@ -1,10 +1,20 @@
-# Decode-pressure adaptive prefill admission
+# vLLM prefill scheduling benchmark
 
-A small Python scheduler patch against **vLLM v0.8.5.post1**, commit `3015d5634e74d59704e2b39bab0dbe2e6f86a38a`, tests whether reducing new prompt admission under decode pressure improves request latency objectives for mixed short and long prompts. This project targets the V0 scheduler, FP16 Qwen3-0.6B, and a single RTX 2080 Ti.
+This study tests a prefill admission cap against tuned stock vLLM. The experiment uses Qwen3-0.6B in FP16 on one RTX 2080 Ti, with the same vLLM V0 revision and execution settings in both arms.
 
-The first measured release completed **3,072 GPU requests and 26 CPU tests**. On held-out traffic, the training-selected static cap fulfilled **326/384 requests (84.9%)**, versus **243/384 (63.3%)** for adaptive with aging; every measured request completed its token budget. See [findings and limitations](docs/measurement-notes.md), the [full report](docs/benchmark-report.md), and [compact evidence](docs/results.json). The adaptive policy is an evaluated experiment, not a demonstrated improvement over a tuned static baseline.
+## Tuned-stock result
 
-The policy changes only the aggregate uncached token allowance for newly admitted waiting prefills. Existing partial prefills, decode scheduling, KV allocation, and upstream queue ordering retain their behavior. Adaptive allowance is `max(64, 1024 - 32 × scheduled_decode_groups)`, bounded by the remaining total batch budget. Once the oldest waiting prompt reaches 500 ms, the admission throttle is removed. This is an aging safeguard, not a guarantee of admission under saturated KV or sequence capacity. See [policy details](scheduler_policy/README.md) and the [reviewable patch](patches/v0.8.5.post1-new-prefill.patch).
+Stock and patched vLLM each received the same eight-configuration search on separate calibration traffic. Both chose a 1,024-token batch budget and a 64-sequence cap with chunked prefill. The experiment measured **9,984 request executions**, including **6,912 held-out executions** across two workload mixes and six offered request rates.
+
+**Tuned stock is the better choice for this setup.** Observed goodput ranges overlapped in 11 of 12 workload and load combinations. At 64 offered requests/s in the prefill-heavy workload, the cap reduced goodput from **8.64 to 6.92 requests/s** while adding **313 ms** to p95 time to first token and shortening gaps between streamed events. Goodput counts requests that meet both latency targets. The experiment used finite replay windows with three repetitions per condition.
+
+[Findings and reproduction commands](docs/load-sweep-v2/findings.md) · [Protocol](docs/load-sweep-v2/protocol.md) · [Held-out results](docs/load-sweep-v2/measured/report.md) · [Compact measurements](docs/load-sweep-v2/measured/results.json)
+
+![Prefill-heavy load curves](docs/load-sweep-v2/measured/load-curves-prefill-heavy.png)
+
+## Earlier pilot and scheduler patch
+
+The [initial pilot](docs/measurement-notes.md) compared static and adaptive prefill caps with a fixed stock configuration. The patch limits how many uncached tokens from waiting prompts enter a scheduling step. Already-admitted partial prefills and decoding retain upstream scheduling. The [policy details](scheduler_policy/README.md) describe the cap and aging rule, and the [patch](patches/v0.8.5.post1-new-prefill.patch) shows the implementation. See also the [separate compatibility diagnostics](docs/load-sweep-v1/compatibility.md).
 
 ## CPU validation
 
@@ -74,6 +84,6 @@ venv/bin/python scripts/run_validation.py run --gpu 0 --results work/validation-
 venv/bin/python scripts/run_validation.py report --results work/validation-reproduction --output work/validation-reproduction-report
 ```
 
-The runner refuses an existing result directory to preserve evidence. The current CPU suite has 32 tests, including frozen-workload checks and validation of paired reports, all-error outcomes, cohort identity, timing values, GPU identity, and sanitized exports.
+The runner refuses an existing result directory to preserve evidence. At that checkpoint, the CPU suite had 32 tests, including frozen-workload checks and validation of paired reports, all-error outcomes, cohort identity, timing values, GPU identity, and sanitized exports.
 
-The public history begins with the reviewed release snapshots. Source revisions recorded in the experiment reports refer to the original local measurement history.
+The public history uses reviewed release snapshots. Source revisions in the reports record the local measurement history.
