@@ -1,0 +1,124 @@
+--- a/vllm/core/scheduler.py
++++ b/vllm/core/scheduler.py
+@@ -12,6 +12,7 @@
+ 
+ from vllm.config import CacheConfig, LoRAConfig, SchedulerConfig
+ from vllm.core.interfaces import AllocStatus, BlockSpaceManager
++from vllm.core.prefill_policy import NewPrefillPolicy
+ from vllm.logger import init_logger
+ from vllm.lora.request import LoRARequest
+ from vllm.prompt_adapter.request import PromptAdapterRequest
+@@ -434,6 +435,16 @@
+     ) -> None:
+         self.scheduler_config = scheduler_config
+         self.cache_config = cache_config
++        self.new_prefill_policy = NewPrefillPolicy.from_env()
++        if self.new_prefill_policy.mode != "default":
++            if (not scheduler_config.chunked_prefill_enabled
++                    or scheduler_config.is_multi_step):
++                raise ValueError("new prefill policy requires single-step chunked prefill")
++            cap_floor = (self.new_prefill_policy.static_tokens
++                         if self.new_prefill_policy.mode == "static"
++                         else self.new_prefill_policy.min_tokens)
++            if cache_config.enable_prefix_caching and cap_floor < cache_config.block_size:
++                raise ValueError("prefill cap must cover at least one cache block")
+         # Note for LoRA scheduling: the current policy is extremely
+         # simple and NOT fair. It can lead to starvation of some
+         # LoRAs. This should be improved in the future.
+@@ -1366,12 +1377,27 @@
+                 running_scheduled.swapped_out) == 0:
+             swapped_in = self._schedule_swapped(budget, curr_loras)
+ 
+-        prefills = self._schedule_prefills(
+-            budget,
+-            curr_loras,
+-            enable_chunking=True,
+-            partial_prefill_metadata=partial_prefill_metadata,
+-        )
++        # Limit only NEW waiting prefills after upstream running/swapped work.
++        # Existing partial prefills retain their upstream budget and ordering.
++        upstream_token_budget = budget.token_budget
++        if self.new_prefill_policy.mode != "default":
++            oldest_wait_ms = max(
++                (max(0.0, time.time() - request.metrics.arrival_time) * 1000
++                 for request in self.waiting), default=0.0)
++            decode_count = (len(running_scheduled.decode_seq_groups)
++                            + len(swapped_in.decode_seq_groups))
++            cap = self.new_prefill_policy.cap(
++                budget.remaining_token_budget(), decode_count, oldest_wait_ms)
++            budget.token_budget = budget.num_batched_tokens + cap
++        try:
++            prefills = self._schedule_prefills(
++                budget,
++                curr_loras,
++                enable_chunking=True,
++                partial_prefill_metadata=partial_prefill_metadata,
++            )
++        finally:
++            budget.token_budget = upstream_token_budget
+ 
+         assert (budget.num_batched_tokens
+                 <= self.scheduler_config.max_num_batched_tokens)
+--- /dev/null
++++ b/vllm/core/prefill_policy.py
+@@ -0,0 +1,60 @@
++# SPDX-License-Identifier: Apache-2.0
++"""Experimental cap on uncached tokens for newly admitted prompt prefills.
++
++This is intentionally independent of CUDA and vLLM imports. Existing partial
++prefills and decode work retain upstream scheduling. Aging removes only this
++policy's throttle; KV capacity, sequence limits, and FIFO still apply.
++"""
++
++import math
++import os
++from dataclasses import dataclass
++from typing import Mapping, Optional
++
++
++@dataclass(frozen=True)
++class NewPrefillPolicy:
++    mode: str = "default"
++    static_tokens: int = 256
++    max_tokens: int = 1024
++    min_tokens: int = 64
++    tokens_per_decode: int = 32
++    max_wait_ms: float = 500.0
++
++    def __post_init__(self) -> None:
++        if self.mode not in ("default", "static", "adaptive"):
++            raise ValueError("VLLM_NEW_PREFILL_MODE must be default, static or adaptive")
++        if min(self.static_tokens, self.max_tokens, self.min_tokens) <= 0:
++            raise ValueError("prefill token caps must be positive")
++        if self.min_tokens > self.max_tokens or self.tokens_per_decode < 0:
++            raise ValueError("invalid adaptive prefill cap range or slope")
++        if not math.isfinite(self.max_wait_ms) or self.max_wait_ms < 0:
++            raise ValueError("max_wait_ms must be finite and nonnegative")
++
++    @classmethod
++    def from_env(cls, env: Optional[Mapping[str, str]] = None) -> "NewPrefillPolicy":
++        env = os.environ if env is None else env
++        prefix = "VLLM_NEW_PREFILL_"
++        return cls(
++            mode=env.get(prefix + "MODE", "default"),
++            static_tokens=int(env.get(prefix + "STATIC_TOKENS", "256")),
++            max_tokens=int(env.get(prefix + "MAX_TOKENS", "1024")),
++            min_tokens=int(env.get(prefix + "MIN_TOKENS", "64")),
++            tokens_per_decode=int(env.get(prefix + "TOKENS_PER_DECODE", "32")),
++            max_wait_ms=float(env.get(prefix + "MAX_WAIT_MS", "500")),
++        )
++
++    def cap(self, available: int, decode_count: int,
++            oldest_wait_ms: float) -> int:
++        """Return a nonnegative cap that never exceeds the upstream budget."""
++        if available < 0 or decode_count < 0:
++            raise ValueError("available tokens and decode count must be nonnegative")
++        if self.mode == "default":
++            return available
++        if self.mode == "static":
++            return min(available, self.static_tokens)
++        if self.max_wait_ms > 0 and oldest_wait_ms >= self.max_wait_ms:
++            return available
++        target = max(self.min_tokens,
++                     self.max_tokens - decode_count * self.tokens_per_decode)
++        return min(available, target)
