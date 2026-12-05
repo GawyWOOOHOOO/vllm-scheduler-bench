@@ -1,0 +1,446 @@
+{
+  "schema": 1,
+  "source": "new frozen synthetic validation",
+  "scenario": "interactive-light",
+  "split": "validation-v1",
+  "seed": 4001,
+  "objectives": {
+    "ttft_ms": 1000,
+    "max_itl_ms": 100
+  },
+  "prompt_method": "deterministic synthetic token IDs in [1000,10000), valid in both model vocabularies; no answer-quality assessment",
+  "requests": [
+    {
+      "id": "validation-interactive-light-0",
+      "arrival_s": 0.0,
+      "input_tokens": 1024,
+      "output_tokens": 64,
+      "cohort": "long",
+      "prompt_seed": 590028572,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-1",
+      "arrival_s": 0.125,
+      "input_tokens": 128,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 831656024,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-2",
+      "arrival_s": 0.25,
+      "input_tokens": 192,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 3307609543,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-3",
+      "arrival_s": 0.375,
+      "input_tokens": 64,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 4200159621,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-4",
+      "arrival_s": 0.5,
+      "input_tokens": 1024,
+      "output_tokens": 64,
+      "cohort": "long",
+      "prompt_seed": 3298035898,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-5",
+      "arrival_s": 0.625,
+      "input_tokens": 192,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 2166556584,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-6",
+      "arrival_s": 0.75,
+      "input_tokens": 64,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 4109367421,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-7",
+      "arrival_s": 0.875,
+      "input_tokens": 128,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 2103907037,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-8",
+      "arrival_s": 1.0,
+      "input_tokens": 1024,
+      "output_tokens": 64,
+      "cohort": "long",
+      "prompt_seed": 4098955524,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-9",
+      "arrival_s": 1.125,
+      "input_tokens": 64,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 3871574093,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-10",
+      "arrival_s": 1.25,
+      "input_tokens": 128,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 3597019425,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-11",
+      "arrival_s": 1.375,
+      "input_tokens": 192,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 14205183,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-12",
+      "arrival_s": 1.5,
+      "input_tokens": 1024,
+      "output_tokens": 64,
+      "cohort": "long",
+      "prompt_seed": 298637651,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-13",
+      "arrival_s": 1.625,
+      "input_tokens": 128,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 95435513,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-14",
+      "arrival_s": 1.75,
+      "input_tokens": 192,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 2573558847,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-15",
+      "arrival_s": 1.875,
+      "input_tokens": 64,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 725108770,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-16",
+      "arrival_s": 2.0,
+      "input_tokens": 1024,
+      "output_tokens": 64,
+      "cohort": "long",
+      "prompt_seed": 1923192747,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-17",
+      "arrival_s": 2.125,
+      "input_tokens": 192,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 3675853781,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-18",
+      "arrival_s": 2.25,
+      "input_tokens": 64,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 3190454418,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-19",
+      "arrival_s": 2.375,
+      "input_tokens": 128,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 3467280706,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-20",
+      "arrival_s": 2.5,
+      "input_tokens": 1024,
+      "output_tokens": 64,
+      "cohort": "long",
+      "prompt_seed": 3370053127,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-21",
+      "arrival_s": 2.625,
+      "input_tokens": 64,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 3339279630,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-22",
+      "arrival_s": 2.75,
+      "input_tokens": 128,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 2296092241,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-23",
+      "arrival_s": 2.875,
+      "input_tokens": 192,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 195080374,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-24",
+      "arrival_s": 3.0,
+      "input_tokens": 1024,
+      "output_tokens": 64,
+      "cohort": "long",
+      "prompt_seed": 641281712,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-25",
+      "arrival_s": 3.125,
+      "input_tokens": 128,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 978843397,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-26",
+      "arrival_s": 3.25,
+      "input_tokens": 192,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 944433578,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-27",
+      "arrival_s": 3.375,
+      "input_tokens": 64,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 2868802316,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-28",
+      "arrival_s": 3.5,
+      "input_tokens": 1024,
+      "output_tokens": 64,
+      "cohort": "long",
+      "prompt_seed": 1678599861,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-29",
+      "arrival_s": 3.625,
+      "input_tokens": 192,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 624208006,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-30",
+      "arrival_s": 3.75,
+      "input_tokens": 64,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 355496314,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-31",
+      "arrival_s": 3.875,
+      "input_tokens": 128,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 2253774607,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-32",
+      "arrival_s": 4.0,
+      "input_tokens": 1024,
+      "output_tokens": 64,
+      "cohort": "long",
+      "prompt_seed": 2257766654,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-33",
+      "arrival_s": 4.125,
+      "input_tokens": 64,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 3015747393,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-34",
+      "arrival_s": 4.25,
+      "input_tokens": 128,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 673825373,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-35",
+      "arrival_s": 4.375,
+      "input_tokens": 192,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 1278941143,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-36",
+      "arrival_s": 4.5,
+      "input_tokens": 1024,
+      "output_tokens": 64,
+      "cohort": "long",
+      "prompt_seed": 886610262,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-37",
+      "arrival_s": 4.625,
+      "input_tokens": 128,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 2666235591,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-38",
+      "arrival_s": 4.75,
+      "input_tokens": 192,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 823008149,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-39",
+      "arrival_s": 4.875,
+      "input_tokens": 64,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 2607456743,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-40",
+      "arrival_s": 5.0,
+      "input_tokens": 1024,
+      "output_tokens": 64,
+      "cohort": "long",
+      "prompt_seed": 2263343093,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-41",
+      "arrival_s": 5.125,
+      "input_tokens": 192,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 1018651217,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-42",
+      "arrival_s": 5.25,
+      "input_tokens": 64,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 3284840362,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-43",
+      "arrival_s": 5.375,
+      "input_tokens": 128,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 1253046741,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-44",
+      "arrival_s": 5.5,
+      "input_tokens": 1024,
+      "output_tokens": 64,
+      "cohort": "long",
+      "prompt_seed": 1380383361,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-45",
+      "arrival_s": 5.625,
+      "input_tokens": 64,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 2080427494,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-46",
+      "arrival_s": 5.75,
+      "input_tokens": 128,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 2833366357,
+      "source_row": null
+    },
+    {
+      "id": "validation-interactive-light-47",
+      "arrival_s": 5.875,
+      "input_tokens": 192,
+      "output_tokens": 32,
+      "cohort": "short",
+      "prompt_seed": 3516075591,
+      "source_row": null
+    }
+  ]
+}

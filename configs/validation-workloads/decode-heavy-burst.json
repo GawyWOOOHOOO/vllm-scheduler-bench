@@ -1,0 +1,446 @@
+{
+  "schema": 1,
+  "source": "new frozen synthetic validation",
+  "scenario": "decode-heavy-burst",
+  "split": "validation-v1",
+  "seed": 4002,
+  "objectives": {
+    "ttft_ms": 1000,
+    "max_itl_ms": 100
+  },
+  "prompt_method": "deterministic synthetic token IDs in [1000,10000), valid in both model vocabularies; no answer-quality assessment",
+  "requests": [
+    {
+      "id": "validation-decode-heavy-burst-0",
+      "arrival_s": 0.0,
+      "input_tokens": 1024,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 2977782576,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-1",
+      "arrival_s": 0.002,
+      "input_tokens": 128,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 3784190328,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-2",
+      "arrival_s": 0.004,
+      "input_tokens": 1536,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 3469763836,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-3",
+      "arrival_s": 0.006,
+      "input_tokens": 64,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 109743814,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-4",
+      "arrival_s": 0.008,
+      "input_tokens": 1024,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 3202043668,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-5",
+      "arrival_s": 0.01,
+      "input_tokens": 192,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 1252879100,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-6",
+      "arrival_s": 0.012,
+      "input_tokens": 1536,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 3449929464,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-7",
+      "arrival_s": 0.014,
+      "input_tokens": 128,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 461915362,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-8",
+      "arrival_s": 0.016,
+      "input_tokens": 1024,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 371176243,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-9",
+      "arrival_s": 0.018000000000000002,
+      "input_tokens": 64,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 3906556507,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-10",
+      "arrival_s": 0.02,
+      "input_tokens": 1536,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 2663547425,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-11",
+      "arrival_s": 0.022,
+      "input_tokens": 192,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 63934481,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-12",
+      "arrival_s": 0.3,
+      "input_tokens": 1024,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 1721365443,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-13",
+      "arrival_s": 0.302,
+      "input_tokens": 128,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 4068840364,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-14",
+      "arrival_s": 0.304,
+      "input_tokens": 1536,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 909052391,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-15",
+      "arrival_s": 0.306,
+      "input_tokens": 64,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 2024044892,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-16",
+      "arrival_s": 0.308,
+      "input_tokens": 1024,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 1099185308,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-17",
+      "arrival_s": 0.31,
+      "input_tokens": 192,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 3413861825,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-18",
+      "arrival_s": 0.312,
+      "input_tokens": 1536,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 1179737230,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-19",
+      "arrival_s": 0.314,
+      "input_tokens": 128,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 2212740967,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-20",
+      "arrival_s": 0.316,
+      "input_tokens": 1024,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 1849037713,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-21",
+      "arrival_s": 0.318,
+      "input_tokens": 64,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 2801377405,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-22",
+      "arrival_s": 0.32,
+      "input_tokens": 1536,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 3500834199,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-23",
+      "arrival_s": 0.322,
+      "input_tokens": 192,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 3698920151,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-24",
+      "arrival_s": 0.6,
+      "input_tokens": 1024,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 1309024111,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-25",
+      "arrival_s": 0.602,
+      "input_tokens": 128,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 110028975,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-26",
+      "arrival_s": 0.604,
+      "input_tokens": 1536,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 1251404509,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-27",
+      "arrival_s": 0.606,
+      "input_tokens": 64,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 1090873678,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-28",
+      "arrival_s": 0.608,
+      "input_tokens": 1024,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 1991154493,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-29",
+      "arrival_s": 0.61,
+      "input_tokens": 192,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 62658280,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-30",
+      "arrival_s": 0.612,
+      "input_tokens": 1536,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 4022420240,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-31",
+      "arrival_s": 0.614,
+      "input_tokens": 128,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 2089399702,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-32",
+      "arrival_s": 0.616,
+      "input_tokens": 1024,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 3779041962,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-33",
+      "arrival_s": 0.618,
+      "input_tokens": 64,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 4185221087,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-34",
+      "arrival_s": 0.62,
+      "input_tokens": 1536,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 894529676,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-35",
+      "arrival_s": 0.622,
+      "input_tokens": 192,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 4034973183,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-36",
+      "arrival_s": 0.8999999999999999,
+      "input_tokens": 1024,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 1634709047,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-37",
+      "arrival_s": 0.9019999999999999,
+      "input_tokens": 128,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 1412557676,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-38",
+      "arrival_s": 0.9039999999999999,
+      "input_tokens": 1536,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 876508252,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-39",
+      "arrival_s": 0.9059999999999999,
+      "input_tokens": 64,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 932798695,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-40",
+      "arrival_s": 0.9079999999999999,
+      "input_tokens": 1024,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 3518375041,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-41",
+      "arrival_s": 0.9099999999999999,
+      "input_tokens": 192,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 2555499827,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-42",
+      "arrival_s": 0.9119999999999999,
+      "input_tokens": 1536,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 974073896,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-43",
+      "arrival_s": 0.9139999999999999,
+      "input_tokens": 128,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 4266454611,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-44",
+      "arrival_s": 0.9159999999999999,
+      "input_tokens": 1024,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 3429469014,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-45",
+      "arrival_s": 0.9179999999999999,
+      "input_tokens": 64,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 3805642403,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-46",
+      "arrival_s": 0.9199999999999999,
+      "input_tokens": 1536,
+      "output_tokens": 128,
+      "cohort": "long",
+      "prompt_seed": 402865310,
+      "source_row": null
+    },
+    {
+      "id": "validation-decode-heavy-burst-47",
+      "arrival_s": 0.9219999999999999,
+      "input_tokens": 192,
+      "output_tokens": 128,
+      "cohort": "short",
+      "prompt_seed": 3395258526,
+      "source_row": null
+    }
+  ]
+}

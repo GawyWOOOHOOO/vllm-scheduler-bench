@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "study": "second-model-fixed-cap-validation-v1",
+  "frozen_local_date": "2026-12-04",
+  "prior_release": "v0.1.0",
+  "prior_release_commit": "932a806",
+  "upstream_tag": "v0.8.5.post1",
+  "upstream_commit": "3015d5634e74d59704e2b39bab0dbe2e6f86a38a",
+  "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "model_revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+  "architecture": "LlamaForCausalLM",
+  "model_files": [
+    "config.json",
+    "generation_config.json",
+    "merges.txt",
+    "model.safetensors",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "special_tokens_map.json",
+    "vocab.json"
+  ],
+  "dtype": "half",
+  "max_model_len": 2048,
+  "max_num_batched_tokens": 2048,
+  "max_num_seqs": 64,
+  "gpu_memory_utilization": 0.65,
+  "port": 18091,
+  "static_tokens": 512,
+  "arms": [
+    "chunked-default",
+    "static-512"
+  ],
+  "repetitions": 2,
+  "objectives": {
+    "ttft_ms": 1000,
+    "max_itl_ms": 100
+  },
+  "fulfillment_definition": "exact output budget, TTFT includes dispatch lateness <=1000ms, and every observed stream ITL<=100ms; failures remain in denominator",
+  "workloads": {
+    "interactive-light": {
+      "path": "configs/validation-workloads/interactive-light.json",
+      "sha256": "9834009de6cef29791b91595204d88b1c9a1eca563249c1d0f2632d7921b41e9",
+      "requests": 48,
+      "description": "8 requests/s, 75% short prompts, output budgets 32/64"
+    },
+    "decode-heavy-burst": {
+      "path": "configs/validation-workloads/decode-heavy-burst.json",
+      "sha256": "429f76f1aa93437a971cb3051b43a5acec653784aeda25ae875053290a4e6040",
+      "requests": 48,
+      "description": "four 12-request bursts 0.30s apart, 2ms intra-burst spacing, 50% long prompts, output budget128"
+    }
+  },
+  "run_order": [
+    {
+      "arm": "chunked-default",
+      "repeat": 0,
+      "workloads": [
+        "interactive-light",
+        "decode-heavy-burst"
+      ]
+    },
+    {
+      "arm": "static-512",
+      "repeat": 0,
+      "workloads": [
+        "interactive-light",
+        "decode-heavy-burst"
+      ]
+    },
+    {
+      "arm": "static-512",
+      "repeat": 1,
+      "workloads": [
+        "decode-heavy-burst",
+        "interactive-light"
+      ]
+    },
+    {
+      "arm": "chunked-default",
+      "repeat": 1,
+      "workloads": [
+        "decode-heavy-burst",
+        "interactive-light"
+      ]
+    }
+  ],
+  "warmup": "one full replay of each case per server before any measured case; identical between arms; excluded from reported counts",
+  "hypotheses": [
+    "Fixed512 may improve fulfilled fraction or tail stream gaps under decode-heavy bursts relative to stock chunked prefill.",
+    "On light traffic, stock may match fulfillment and win TTFT because smaller admission chunks add prefill steps.",
+    "No improvement or a regression is a valid outcome; two repetitions are descriptive only."
+  ],
+  "primary_comparison": "within each workload: fixed512 minus stock fraction meeting both unchanged targets",
+  "secondary_metrics": [
+    "p95 TTFT",
+    "pooled p95 observed ITL",
+    "p95 request-max ITL",
+    "output tokens/sec",
+    "error rate",
+    "short/long cohort outcomes"
+  ],
+  "tuning": "none;512 selected in prior release; workloads and thresholds frozen before second-model results; no adaptive arm in this bounded pass",
+  "fallback": "If supported second model cannot load, preserve concrete startup error and run one new frozen workload on prior Qwen3-0.6B checkpoint; freeze fallback record before measurement",
+  "sources": [
+    "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/tree/a10cc1512eabd3dde888204e902eca88bddb4951",
+    "https://github.com/vllm-project/vllm/blob/3015d5634e74d59704e2b39bab0dbe2e6f86a38a/vllm/model_executor/models/registry.py"
+  ]
+}

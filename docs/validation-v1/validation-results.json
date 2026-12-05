@@ -1,0 +1,494 @@
+{
+  "schema": 1,
+  "protocol": {
+    "schema": 1,
+    "study": "second-model-fixed-cap-validation-v1",
+    "frozen_local_date": "2026-12-04",
+    "prior_release": "v0.1.0",
+    "prior_release_commit": "932a806",
+    "upstream_tag": "v0.8.5.post1",
+    "upstream_commit": "3015d5634e74d59704e2b39bab0dbe2e6f86a38a",
+    "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+    "model_revision": "a10cc1512eabd3dde888204e902eca88bddb4951",
+    "architecture": "LlamaForCausalLM",
+    "model_files": [
+      "config.json",
+      "generation_config.json",
+      "merges.txt",
+      "model.safetensors",
+      "tokenizer.json",
+      "tokenizer_config.json",
+      "special_tokens_map.json",
+      "vocab.json"
+    ],
+    "dtype": "half",
+    "max_model_len": 2048,
+    "max_num_batched_tokens": 2048,
+    "max_num_seqs": 64,
+    "gpu_memory_utilization": 0.65,
+    "port": 18091,
+    "static_tokens": 512,
+    "arms": [
+      "chunked-default",
+      "static-512"
+    ],
+    "repetitions": 2,
+    "objectives": {
+      "ttft_ms": 1000,
+      "max_itl_ms": 100
+    },
+    "fulfillment_definition": "exact output budget, TTFT includes dispatch lateness <=1000ms, and every observed stream ITL<=100ms; failures remain in denominator",
+    "workloads": {
+      "interactive-light": {
+        "path": "configs/validation-workloads/interactive-light.json",
+        "sha256": "9834009de6cef29791b91595204d88b1c9a1eca563249c1d0f2632d7921b41e9",
+        "requests": 48,
+        "description": "8 requests/s, 75% short prompts, output budgets 32/64"
+      },
+      "decode-heavy-burst": {
+        "path": "configs/validation-workloads/decode-heavy-burst.json",
+        "sha256": "429f76f1aa93437a971cb3051b43a5acec653784aeda25ae875053290a4e6040",
+        "requests": 48,
+        "description": "four 12-request bursts 0.30s apart, 2ms intra-burst spacing, 50% long prompts, output budget128"
+      }
+    },
+    "run_order": [
+      {
+        "arm": "chunked-default",
+        "repeat": 0,
+        "workloads": [
+          "interactive-light",
+          "decode-heavy-burst"
+        ]
+      },
+      {
+        "arm": "static-512",
+        "repeat": 0,
+        "workloads": [
+          "interactive-light",
+          "decode-heavy-burst"
+        ]
+      },
+      {
+        "arm": "static-512",
+        "repeat": 1,
+        "workloads": [
+          "decode-heavy-burst",
+          "interactive-light"
+        ]
+      },
+      {
+        "arm": "chunked-default",
+        "repeat": 1,
+        "workloads": [
+          "decode-heavy-burst",
+          "interactive-light"
+        ]
+      }
+    ],
+    "warmup": "one full replay of each case per server before any measured case; identical between arms; excluded from reported counts",
+    "hypotheses": [
+      "Fixed512 may improve fulfilled fraction or tail stream gaps under decode-heavy bursts relative to stock chunked prefill.",
+      "On light traffic, stock may match fulfillment and win TTFT because smaller admission chunks add prefill steps.",
+      "No improvement or a regression is a valid outcome; two repetitions are descriptive only."
+    ],
+    "primary_comparison": "within each workload: fixed512 minus stock fraction meeting both unchanged targets",
+    "secondary_metrics": [
+      "p95 TTFT",
+      "pooled p95 observed ITL",
+      "p95 request-max ITL",
+      "output tokens/sec",
+      "error rate",
+      "short/long cohort outcomes"
+    ],
+    "tuning": "none;512 selected in prior release; workloads and thresholds frozen before second-model results; no adaptive arm in this bounded pass",
+    "fallback": "If supported second model cannot load, preserve concrete startup error and run one new frozen workload on prior Qwen3-0.6B checkpoint; freeze fallback record before measurement",
+    "sources": [
+      "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/tree/a10cc1512eabd3dde888204e902eca88bddb4951",
+      "https://github.com/vllm-project/vllm/blob/3015d5634e74d59704e2b39bab0dbe2e6f86a38a/vllm/model_executor/models/registry.py"
+    ]
+  },
+  "protocol_sha256": "6dc0344d8ef73be1e75e42fbddc06f93d7af40a0c2799fea85c83926fa1e1282",
+  "runtime": {
+    "vllm": "0.8.5.post1",
+    "torch": "2.6.0+cu124",
+    "torch_cuda": "12.4",
+    "scheduler_sha256": "7e124553d66ed5e88bc676e64b34a2adaf33ce2e1c3d398bea9aaf6140b79ea7",
+    "policy_sha256": "ac0dc9459b22ba700d7fbd507d603e2e8ff71320cb6921b7089985516aac0766",
+    "gpu": 0,
+    "model_sha256": {
+      "config.json": "224f72354f10d617a359cc82ad15a3c96e866b9b2ffadb81997eeea9e88e22ee",
+      "generation_config.json": "87b916edaaab66b3899b9d0dd0752727dff6666686da0504d89ae0a6e055a013",
+      "merges.txt": "0b54e8aa4e53d5383e2e4bc635a56b43f9647f7b13832d5d9ecd8f82dac4f510",
+      "model.safetensors": "e6bffe7435d7ddc10fd3b9a9efd429dafbacb1cb17015fb5562664e7532bf86e",
+      "tokenizer.json": "9ca9acddb6525a194ec8ac7a87f24fbba7232a9a15ffa1af0c1224fcd888e47c",
+      "tokenizer_config.json": "4ec77d44f62efeb38d7e044a1db318f6a939438425312dfa333b8382dbad98df",
+      "special_tokens_map.json": "2b7379f3ae813529281a5c602bc5a11c1d4e0a99107aaa597fe936c1e813ca52",
+      "vocab.json": "82b84012e3add4d01d12ba14442026e49b8cbbaead1f79ecf3d919784f82dc79"
+    },
+    "hardware": {
+      "name": "NVIDIA GeForce RTX 2080 Ti",
+      "memory_total_mib": 11264,
+      "driver_version": "545.23.08"
+    }
+  },
+  "python": "3.10.12",
+  "backend_sha256": "f9fdd473b786680849f451dbbd447bce0a39ca7f1a96e5301b728fee76ccaf5b",
+  "raw_files_sha256": {
+    "chunked-default-r0-interactive-light.json": "cf1f105276c65adb6b88ff877d7b53afa9ab5093963456437d87919644c5adec",
+    "chunked-default-r0-decode-heavy-burst.json": "3dcb3282e627239ec7e1d7ed4dbd4bcd03cc1872e1b366c0a7c797b151202802",
+    "static-512-r0-interactive-light.json": "b3423773ab466458fec5d233c6fd342c72cb13d4698ac81b179f675b96ce47b0",
+    "static-512-r0-decode-heavy-burst.json": "97eff94ee62e9add5e8a7b88c6a6bae718115d167b33337614ac0a3785b9177e",
+    "static-512-r1-decode-heavy-burst.json": "b1e9697f593b4fdf8accd5efb9a602b72c7c33ae675cb04174cf720a0239a913",
+    "static-512-r1-interactive-light.json": "caf0fdf86eaf421989ed858ba51cdb6dc13b2913d4a3c155548889271e332c47",
+    "chunked-default-r1-decode-heavy-burst.json": "521d65d2f67b9f69b4e5f9f35fb64699a709432fb20cc85b13964026a2363e7a",
+    "chunked-default-r1-interactive-light.json": "e795fc2e36ede67b9fe07e06a7075dc77939eaecaaebbae292ebb25607bf3ab1",
+    "runtime.json": "3dd97f3674b40ad667bd2404fafab99394441eafa2635d23d18805735b7a39a0"
+  },
+  "scenarios": {
+    "interactive-light": {
+      "chunked-default": {
+        "overall": {
+          "runs": 2,
+          "requests": 96,
+          "succeeded": 96,
+          "failures": 0,
+          "fulfilled": 96,
+          "fulfilled_fraction": 1.0,
+          "mean_run_p95_ttft_ms": 58.68956794893165,
+          "mean_run_p95_itl_ms": 24.2940679500407,
+          "mean_run_p95_request_max_itl_ms": 37.39381647424125,
+          "mean_requests_per_s": 7.2874155880346105,
+          "mean_output_tokens_per_s": 291.49662352138444,
+          "mean_fulfilled_requests_per_s": 7.2874155880346105
+        },
+        "short": {
+          "runs": 2,
+          "requests": 72,
+          "succeeded": 72,
+          "failures": 0,
+          "fulfilled": 72,
+          "fulfilled_fraction": 1.0,
+          "mean_run_p95_ttft_ms": 47.23715837440068,
+          "mean_run_p95_itl_ms": 24.258344874624527,
+          "mean_run_p95_request_max_itl_ms": 37.35293312433896,
+          "mean_requests_per_s": 5.4655616910259575,
+          "mean_output_tokens_per_s": 174.89797411283064,
+          "mean_fulfilled_requests_per_s": 5.4655616910259575
+        },
+        "long": {
+          "runs": 2,
+          "requests": 24,
+          "succeeded": 24,
+          "failures": 0,
+          "fulfilled": 24,
+          "fulfilled_fraction": 1.0,
+          "mean_run_p95_ttft_ms": 60.98653267408736,
+          "mean_run_p95_itl_ms": 24.33145074951426,
+          "mean_run_p95_request_max_itl_ms": 37.45763467509278,
+          "mean_requests_per_s": 1.8218538970086526,
+          "mean_output_tokens_per_s": 116.59864940855377,
+          "mean_fulfilled_requests_per_s": 1.8218538970086526
+        }
+      },
+      "static-512": {
+        "overall": {
+          "runs": 2,
+          "requests": 96,
+          "succeeded": 96,
+          "failures": 0,
+          "fulfilled": 96,
+          "fulfilled_fraction": 1.0,
+          "mean_run_p95_ttft_ms": 70.52146680025544,
+          "mean_run_p95_itl_ms": 24.068980325455414,
+          "mean_run_p95_request_max_itl_ms": 25.383197825249226,
+          "mean_requests_per_s": 7.279950105566653,
+          "mean_output_tokens_per_s": 291.1980042226661,
+          "mean_fulfilled_requests_per_s": 7.279950105566653
+        },
+        "short": {
+          "runs": 2,
+          "requests": 72,
+          "succeeded": 72,
+          "failures": 0,
+          "fulfilled": 72,
+          "fulfilled_fraction": 1.0,
+          "mean_run_p95_ttft_ms": 47.05361162518784,
+          "mean_run_p95_itl_ms": 24.048196125704635,
+          "mean_run_p95_request_max_itl_ms": 25.368211875274937,
+          "mean_requests_per_s": 5.45996257917499,
+          "mean_output_tokens_per_s": 174.71880253359967,
+          "mean_fulfilled_requests_per_s": 5.45996257917499
+        },
+        "long": {
+          "runs": 2,
+          "requests": 24,
+          "succeeded": 24,
+          "failures": 0,
+          "fulfilled": 24,
+          "fulfilled_fraction": 1.0,
+          "mean_run_p95_ttft_ms": 76.44736299967008,
+          "mean_run_p95_itl_ms": 24.088282749971768,
+          "mean_run_p95_request_max_itl_ms": 25.44047165029042,
+          "mean_requests_per_s": 1.8199875263916632,
+          "mean_output_tokens_per_s": 116.47920168906644,
+          "mean_fulfilled_requests_per_s": 1.8199875263916632
+        }
+      }
+    },
+    "decode-heavy-burst": {
+      "chunked-default": {
+        "overall": {
+          "runs": 2,
+          "requests": 96,
+          "succeeded": 96,
+          "failures": 0,
+          "fulfilled": 96,
+          "fulfilled_fraction": 1.0,
+          "mean_run_p95_ttft_ms": 242.30242032543794,
+          "mean_run_p95_itl_ms": 42.344425374949424,
+          "mean_run_p95_request_max_itl_ms": 61.351368250052474,
+          "mean_requests_per_s": 13.206839312512642,
+          "mean_output_tokens_per_s": 1690.4754320016182,
+          "mean_fulfilled_requests_per_s": 13.206839312512642
+        },
+        "short": {
+          "runs": 2,
+          "requests": 48,
+          "succeeded": 48,
+          "failures": 0,
+          "fulfilled": 48,
+          "fulfilled_fraction": 1.0,
+          "mean_run_p95_ttft_ms": 239.43636187547202,
+          "mean_run_p95_itl_ms": 41.379188975679426,
+          "mean_run_p95_request_max_itl_ms": 61.329545775515726,
+          "mean_requests_per_s": 6.603419656256321,
+          "mean_output_tokens_per_s": 845.2377160008091,
+          "mean_fulfilled_requests_per_s": 6.603419656256321
+        },
+        "long": {
+          "runs": 2,
+          "requests": 48,
+          "succeeded": 48,
+          "failures": 0,
+          "fulfilled": 48,
+          "fulfilled_fraction": 1.0,
+          "mean_run_p95_ttft_ms": 241.60372562520536,
+          "mean_run_p95_itl_ms": 42.3748857001101,
+          "mean_run_p95_request_max_itl_ms": 61.35324124998078,
+          "mean_requests_per_s": 6.603419656256321,
+          "mean_output_tokens_per_s": 845.2377160008091,
+          "mean_fulfilled_requests_per_s": 6.603419656256321
+        }
+      },
+      "static-512": {
+        "overall": {
+          "runs": 2,
+          "requests": 96,
+          "succeeded": 96,
+          "failures": 0,
+          "fulfilled": 96,
+          "fulfilled_fraction": 1.0,
+          "mean_run_p95_ttft_ms": 270.8778301495826,
+          "mean_run_p95_itl_ms": 35.14646325106696,
+          "mean_run_p95_request_max_itl_ms": 52.2371924003437,
+          "mean_requests_per_s": 13.151545911775894,
+          "mean_output_tokens_per_s": 1683.3978767073145,
+          "mean_fulfilled_requests_per_s": 13.151545911775894
+        },
+        "short": {
+          "runs": 2,
+          "requests": 48,
+          "succeeded": 48,
+          "failures": 0,
+          "fulfilled": 48,
+          "fulfilled_fraction": 1.0,
+          "mean_run_p95_ttft_ms": 262.3534962498896,
+          "mean_run_p95_itl_ms": 35.14437010039728,
+          "mean_run_p95_request_max_itl_ms": 52.41356437554714,
+          "mean_requests_per_s": 6.575772955887947,
+          "mean_output_tokens_per_s": 841.6989383536572,
+          "mean_fulfilled_requests_per_s": 6.575772955887947
+        },
+        "long": {
+          "runs": 2,
+          "requests": 48,
+          "succeeded": 48,
+          "failures": 0,
+          "fulfilled": 48,
+          "fulfilled_fraction": 1.0,
+          "mean_run_p95_ttft_ms": 272.41710827483985,
+          "mean_run_p95_itl_ms": 35.14394942603758,
+          "mean_run_p95_request_max_itl_ms": 51.895294399037084,
+          "mean_requests_per_s": 6.575772955887947,
+          "mean_output_tokens_per_s": 841.6989383536572,
+          "mean_fulfilled_requests_per_s": 6.575772955887947
+        }
+      }
+    }
+  },
+  "individual_runs": [
+    {
+      "workload": "decode-heavy-burst",
+      "arm": "chunked-default",
+      "repeat": 0,
+      "requests": 48,
+      "succeeded": 48,
+      "failures": 0,
+      "fulfilled": 48,
+      "fulfilled_fraction": 1.0,
+      "p95_ttft_ms": 233.65474650039403,
+      "p95_itl_ms": 40.867295999760245,
+      "p95_request_max_itl_ms": 61.00810739944791,
+      "p95_dispatch_lag_ms": 3.3962443508659623,
+      "output_tokens": 6144,
+      "elapsed_s": 3.625142852000863,
+      "requests_per_s": 13.240857521933751,
+      "output_tokens_per_s": 1694.8297628075202,
+      "fulfilled_requests_per_s": 13.240857521933751
+    },
+    {
+      "workload": "decode-heavy-burst",
+      "arm": "chunked-default",
+      "repeat": 1,
+      "requests": 48,
+      "succeeded": 48,
+      "failures": 0,
+      "fulfilled": 48,
+      "fulfilled_fraction": 1.0,
+      "p95_ttft_ms": 250.95009415048187,
+      "p95_itl_ms": 43.8215547501386,
+      "p95_request_max_itl_ms": 61.69462910065704,
+      "p95_dispatch_lag_ms": 4.062989550163254,
+      "output_tokens": 6144,
+      "elapsed_s": 3.643866383999921,
+      "requests_per_s": 13.172821103091534,
+      "output_tokens_per_s": 1686.1211011957164,
+      "fulfilled_requests_per_s": 13.172821103091534
+    },
+    {
+      "workload": "decode-heavy-burst",
+      "arm": "static-512",
+      "repeat": 0,
+      "requests": 48,
+      "succeeded": 48,
+      "failures": 0,
+      "fulfilled": 48,
+      "fulfilled_fraction": 1.0,
+      "p95_ttft_ms": 270.63935250010843,
+      "p95_itl_ms": 35.00167450101799,
+      "p95_request_max_itl_ms": 52.01335265101079,
+      "p95_dispatch_lag_ms": 5.1030431996136105,
+      "output_tokens": 6144,
+      "elapsed_s": 3.653464945999076,
+      "requests_per_s": 13.138212822478286,
+      "output_tokens_per_s": 1681.6912412772206,
+      "fulfilled_requests_per_s": 13.138212822478286
+    },
+    {
+      "workload": "decode-heavy-burst",
+      "arm": "static-512",
+      "repeat": 1,
+      "requests": 48,
+      "succeeded": 48,
+      "failures": 0,
+      "fulfilled": 48,
+      "fulfilled_fraction": 1.0,
+      "p95_ttft_ms": 271.1163077990568,
+      "p95_itl_ms": 35.291252001115936,
+      "p95_request_max_itl_ms": 52.46103214967661,
+      "p95_dispatch_lag_ms": 3.597133649507378,
+      "output_tokens": 6144,
+      "elapsed_s": 3.646064653999929,
+      "requests_per_s": 13.164879001073505,
+      "output_tokens_per_s": 1685.1045121374086,
+      "fulfilled_requests_per_s": 13.164879001073505
+    },
+    {
+      "workload": "interactive-light",
+      "arm": "chunked-default",
+      "repeat": 0,
+      "requests": 48,
+      "succeeded": 48,
+      "failures": 0,
+      "fulfilled": 48,
+      "fulfilled_fraction": 1.0,
+      "p95_ttft_ms": 57.28687025011823,
+      "p95_itl_ms": 24.395604250457836,
+      "p95_request_max_itl_ms": 37.30002849952143,
+      "p95_dispatch_lag_ms": 1.504824850144359,
+      "output_tokens": 1920,
+      "elapsed_s": 6.577782148999177,
+      "requests_per_s": 7.29729244792689,
+      "output_tokens_per_s": 291.8916979170756,
+      "fulfilled_requests_per_s": 7.29729244792689
+    },
+    {
+      "workload": "interactive-light",
+      "arm": "chunked-default",
+      "repeat": 1,
+      "requests": 48,
+      "succeeded": 48,
+      "failures": 0,
+      "fulfilled": 48,
+      "fulfilled_fraction": 1.0,
+      "p95_ttft_ms": 60.09226564774508,
+      "p95_itl_ms": 24.19253164962356,
+      "p95_request_max_itl_ms": 37.487604448961065,
+      "p95_dispatch_lag_ms": 1.9207460499274018,
+      "output_tokens": 1920,
+      "elapsed_s": 6.595636490999823,
+      "requests_per_s": 7.277538728142331,
+      "output_tokens_per_s": 291.1015491256932,
+      "fulfilled_requests_per_s": 7.277538728142331
+    },
+    {
+      "workload": "interactive-light",
+      "arm": "static-512",
+      "repeat": 0,
+      "requests": 48,
+      "succeeded": 48,
+      "failures": 0,
+      "fulfilled": 48,
+      "fulfilled_fraction": 1.0,
+      "p95_ttft_ms": 70.71706489987264,
+      "p95_itl_ms": 24.09883015034211,
+      "p95_request_max_itl_ms": 25.104924599691003,
+      "p95_dispatch_lag_ms": 1.6109938492263605,
+      "output_tokens": 1920,
+      "elapsed_s": 6.5926138819995685,
+      "requests_per_s": 7.280875364331422,
+      "output_tokens_per_s": 291.2350145732569,
+      "fulfilled_requests_per_s": 7.280875364331422
+    },
+    {
+      "workload": "interactive-light",
+      "arm": "static-512",
+      "repeat": 1,
+      "requests": 48,
+      "succeeded": 48,
+      "failures": 0,
+      "fulfilled": 48,
+      "fulfilled_fraction": 1.0,
+      "p95_ttft_ms": 70.32586870063824,
+      "p95_itl_ms": 24.039130500568717,
+      "p95_request_max_itl_ms": 25.66147105080745,
+      "p95_dispatch_lag_ms": 1.6685337004673773,
+      "output_tokens": 1920,
+      "elapsed_s": 6.594289896000191,
+      "requests_per_s": 7.279024846801883,
+      "output_tokens_per_s": 291.1609938720753,
+      "fulfilled_requests_per_s": 7.279024846801883
+    }
+  ],
+  "selected_gpu_process_count_per_snapshot": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ]
+}

@@ -61,3 +61,19 @@ Metrics: p95 TTFT (including client dispatch lateness), p95 observed ITL pooled 
 [Versioned GPU installation documentation](https://docs.vllm.ai/en/v0.8.5.post1/getting_started/installation/gpu.html) and [current serving benchmark reference](https://docs.vllm.ai/en/stable/cli/bench/serve/) provide background. This release uses the pinned source's benchmark script and flags, rather than assuming the modern `vllm bench serve` CLI exists in the older version.
 
 The measured report retains baseline wins and inconclusive results. A small single-GPU study cannot establish general gains across architectures, model sizes, production traces, or heavy resource contention.
+
+## Frozen second-model validation
+
+A bounded follow-up used pinned **SmolLM2-360M-Instruct** (`LlamaForCausalLM`) with two newly frozen workload mixes and two matched repetitions. The inherited 512-token cap and stock chunked prefill both fulfilled **192/192 requests per arm**, with zero errors. The cap lowered burst p95 ITL from **42.34 to 35.15 ms** while raising p95 TTFT from **242.30 to 270.88 ms**. Light-traffic TTFT also increased. This is a measured latency tradeoff, with no target-attainment gain on this pass.
+
+See the [frozen protocol](configs/validation-v1.json), [validation report](docs/validation-v1/validation-report.md), and [interpretation and limits](docs/validation-v1/interpretation.md). Prior-release artifacts remain unchanged. From an already configured GPU project directory:
+
+```bash
+venv/bin/python scripts/run_validation.py fetch
+venv/bin/python scripts/run_validation.py run --gpu 0 --results work/validation-reproduction
+venv/bin/python scripts/run_validation.py report --results work/validation-reproduction --output work/validation-reproduction-report
+```
+
+The runner refuses an existing result directory to preserve evidence. The current CPU suite has 32 tests, including frozen-workload checks and validation of paired reports, all-error outcomes, cohort identity, timing values, GPU identity, and sanitized exports.
+
+The public history begins with the reviewed release snapshots. Source revisions recorded in the experiment reports refer to the original local measurement history.
